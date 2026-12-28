@@ -2605,7 +2605,6 @@ register int n;
 	} else {
 		u.uhplast = u.uhp;
 		u.uhp -= n;
-		if (u.uhp >= 1 && n > 0 && u.uhp*10 < u.uhpmax)/*	maybe_wail(); can comment out?/* Wizard is about to die. --Amy */
 		if(u.uhp < 1) done_in_by(mtmp);
 	}
 }
