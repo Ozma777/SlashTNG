@@ -2605,8 +2605,18 @@ register int n;
 	} else {
 		u.uhplast = u.uhp;
 		u.uhp -= n;
-		if (u.uhp >= 1 && n > 0 && u.uhp*10 < u.uhpmax)/*	maybe_wail(); can comment out?/* Wizard is about to die. --Amy */
-		if(u.uhp < 1) done_in_by(mtmp);
+		/* 2026-12-31 Joy Ziteng https://github.com/joyziteng
+		 * "Sometimes CAN'T die?!?": https://github.com/Ozma777/SlashTNG/issues/3
+		 * The `maybe_wail()` call was commented out (--Amy), which left the
+		 * `if (u.uhp >= 1 ...)` header dangling in front of the death check:
+		 * `if (A) if (B) done_in_by(mtmp);` reads as "die only when
+		 * uhp >= 1 AND uhp < 1", i.e. never — so a killing blow from a
+		 * monster in human form no longer killed the player.
+		 * The two conditions are now independent statements again.
+		 */
+		if (u.uhp >= 1 && n > 0 && u.uhp*10 < u.uhpmax)
+			; /* maybe_wail(); — Wizard is about to die. --Amy */
+		if (u.uhp < 1) done_in_by(mtmp);
 	}
 }
 
